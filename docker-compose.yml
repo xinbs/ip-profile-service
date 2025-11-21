@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  ip-profile-api:
+    build: .
+    container_name: ip-profile-service
+    ports:
+      - "3080:3080"
+    environment:
+      - DATA_DIR=/app/data
+      - PORT=3080
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./web:/app/web
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # 可选：添加Redis缓存（提升性能）
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: ip-profile-redis
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - redis_data:/data
+  #   restart: unless-stopped
+
+# volumes:
+#   redis_data:

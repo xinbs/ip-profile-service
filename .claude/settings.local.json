@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bash:*)",
+      "Bash(curl -L:*)",
+      "Bash(mv data/asn-ipv4.csv.tmp data/asn-ipv4.csv:*)",
+      "Bash(pkill:*)",
+      "Bash(python3:*)",
+      "Bash(gunzip:*)",
+      "Bash(data:*)",
+      "Bash(for ip:*)",
+      "Bash(do echo:*)",
+      "Bash(curl -s \"http://localhost:8080/api/v1/ip/$ip\":*)",
+      "Bash(done)",
+      "Bash(curl:*)",
+      "Bash(docker build -t ip-profile-service .)",
+      "Bash(docker-compose logs:*)",
+      "Bash(docker-compose up:*)",
+      "Bash(docker-compose:*)",
+      "Bash(docker-compose build:*)",
+      "Bash(docker:*)",
+      "Bash(lsblk:*)",
+      "Bash(sudo:*)",
+      "Bash(pvs:*)",
+      "Bash(lvs:*)",
+      "Bash(vgs:*)",
+      "Bash(fdisk:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
